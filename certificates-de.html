@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zertifikate</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+
+/* ===== HEADER NAVBAR ===== */
+header {
+    background: #1f2937;   /* dark slate blue */
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    gap: 100px;
+}
+
+header a {
+    color: #f9fafb;        /* soft white */
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+header a:hover {
+    color: #60a5fa;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page {
+    max-width: 1200px;
+    margin: 100px auto 40px auto; /* space under fixed navbar */
+    padding: 20px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.certificate {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.certificate-description {
+    font-weight: 500;
+    font-size: larger;
+    margin-bottom: 10px;
+}
+
+.certificate img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+
+.language-selector {
+    display: flex;         /* ⭐ Makes select align like links */
+    align-items: center;   /* ⭐ Ensures perfect vertical alignment */
+}
+
+.language-selector select {
+    background: #374151;   /* slightly lighter than header */
+    color: #f9fafb;
+    font-weight: 600;
+    font-size: 20px;
+    border: 1px solid #4b5563;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.language-selector select:hover {
+    color: #60a5fa;             /* same hover color as links */
+}
+
+.language-selector select:focus {
+    outline: none;              /* remove focus outline */
+    color: #60a5fa;
+}
+
+.lang-label {
+    font-weight: 500;
+    font-size: 18px;
+    color: #f9fafb; /* match your header text color */
+}
+
+
+
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .page {
+        margin: 100px 10px 20px 10px;
+        padding: 15px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<header>
+    <a href="/index-de.html">LEBENSLAUF</a>
+    <a href="/certificates-de.html">ZERTIFIKATE</a>
+    <a href="/projects-de.html">PROJEKTE</a>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="lang-select">
+            <option value="index.html">EN</option>
+            <option value="index-cz.html">CZ</option>
+            <option value="index-sk.html">SK</option>
+            <option value="index-de.html">DE</option>
+        </select>
+    </div>
+</header>
+
+<script>
+    const langSelect = document.getElementById('lang-select');
+
+    // Determine current page from URL
+    const path = window.location.pathname.toLowerCase();
+
+    if (path.includes('-sk.html')) {
+        langSelect.value = 'index-sk.html';
+    } else if (path.includes('-cz.html')) {
+        langSelect.value = 'index-cz.html';
+    } else if (path.includes('-de.html')) {
+        langSelect.value = 'index-de.html';
+    } else {
+        langSelect.value = 'index.html'; // default EN
+    }
+
+    // Change page on selection
+    langSelect.addEventListener('change', function() {
+        const selectedPage = this.value;
+        window.location.href = selectedPage;
+    });
+</script>
+
+
+
+<div class="page">
+
+    <!-- Example certificate block -->
+    <div class="certificate">
+        <div class="certificate-description">Zertifizierter Kubernetes-Administrator - 02/2026</div>
+        <img src="2026_02_Certified_Kubernetes_Administrator.jpg" alt="Zertifizierter Kubernetes-Administrator">
+    </div>
+
+    <div class="certificate">
+        <div class="certificate-description">GitHub Actions Zertifizierung (GH-200) - 09/2025</div>
+        <img src="2025_09_GitHubActions_GH-200_Certification_Badge.jpg" alt="GitHub Actions Zertifizierung (GH-200)">
+    </div>
+
+    <div class="certificate">
+        <div class="certificate-description">Red Hat Zertifizierter Systemadministrator - 01/2025</div>
+        <img src="2025_01_Red Hat Certified System Administrator.jpg" alt="Red Hat Zertifizierter Systemadministrator">
+    </div>
+
+    <div class="certificate">
+        <div class="certificate-description">IT-System- und Netzwerkadministrator - 01/2020</div>
+        <img src="2019_IHK_IT System und Netzwerk Administrator_01.jpg" alt="IT-System- und Netzwerkadministrator">
+    </div>
+
+    <div class="certificate">
+        <div class="certificate-description">CISCO CCNA Security - 10/2015</div>
+        <img src="2015_CISCO CCNA Security.jpg" alt="CISCO CCNA Security">
+    </div>
+
+    <div class="certificate">
+        <div class="certificate-description">Windows Server 2008 Active Directory - 08/2014</div>
+        <img src="2014_Windows Server 2008_Active Directory.jpg" alt="Windows Server 2008 Active Directory">
+    </div>
+
+    <div class="certificate">
+        <div class="certificate-description">CISCO CCNA - 10/2012</div>
+        <img src="2012_Cisco CCNA.jpg" alt="CISCO CCNA">
+    </div>
+
+</div>
+
+</body>
+</html>

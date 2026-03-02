@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<title>Projekty</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+/* ===== HEADER NAVBAR ===== */
+header {
+    background: #1f2937;   /* dark slate blue */
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    gap: 100px;
+}
+
+header a {
+    color: #f9fafb;        /* soft white */
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+header a:hover {
+    color: #60a5fa;
+}
+
+/* ===== PAGE CONTAINER ===== */
+.page {
+    max-width: 1200px;
+    margin: 100px auto 40px auto;
+    padding: 20px;  /* rovnaké ako certificates.html */
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+/* ===== AREA TITLE ===== */
+.area-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #1f2937;
+    padding-bottom: 5px;
+}
+
+/* ===== PROJECT CARD ===== */
+.project-card {
+    background: #f9fafb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border-left: 5px solid #1f2937;
+    transition: 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.project-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.project-area, .project-date {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.project-description {
+    margin-bottom: 10px;
+}
+
+.project-link a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #2563eb;
+}
+
+.project-link a:hover {
+    text-decoration: underline;
+}
+
+
+.language-selector {
+    display: flex;         /* ⭐ Makes select align like links */
+    align-items: center;   /* ⭐ Ensures perfect vertical alignment */
+}
+
+.language-selector select {
+    background: #374151;   /* slightly lighter than header */
+    color: #f9fafb;
+    font-weight: 600;
+    font-size: 20px;
+    border: 1px solid #4b5563;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.language-selector select:hover {
+    color: #60a5fa;             /* same hover color as links */
+}
+
+.language-selector select:focus {
+    outline: none;              /* remove focus outline */
+    color: #60a5fa;
+}
+
+
+.lang-label {
+    font-weight: 500;
+    font-size: 18px;
+    color: #f9fafb; /* match your header text color */
+}
+
+
+
+
+@media (max-width: 768px) {
+    .page {
+        margin: 100px 10px 20px 10px;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="/index-cz.html">ŽIVOTOPIS</a>
+    <a href="/certificates-cz.html">CERTIFIKÁTY</a>
+    <a href="/projects-cz.html">PROJEKTY</a>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="lang-select">
+            <option value="index.html">EN</option>
+            <option value="index-cz.html">CZ</option>
+            <option value="index-sk.html">SK</option>
+            <option value="index-de.html">DE</option>
+        </select>
+    </div>
+</header>
+
+
+<script>
+    const langSelect = document.getElementById('lang-select');
+
+    // Determine current page from URL
+    const path = window.location.pathname.toLowerCase();
+
+    if (path.includes('-sk.html')) {
+        langSelect.value = 'index-sk.html';
+    } else if (path.includes('-cz.html')) {
+        langSelect.value = 'index-cz.html';
+    } else if (path.includes('-de.html')) {
+        langSelect.value = 'index-de.html';
+    } else {
+        langSelect.value = 'index.html'; // default EN
+    }
+
+    // Change page on selection
+    langSelect.addEventListener('change', function() {
+        const selectedPage = this.value;
+        window.location.href = selectedPage;
+    });
+</script>
+
+
+<div class="page">
+<!-- ===== AREA: Kubernetes Projects ===== -->
+<div class="area-title">Kubernetes Projekty</div>
+
+    <!-- Project 1: Fullstack App -->
+    <div class="project-card">
+        <div class="project-name">Simple Frontend + Backend MongoDB App</div>
+        <div class="project-area">Oblast: Kubernetes / Fullstack</div>
+        <div class="project-date">Vytvořeno: 01/2026</div>
+        <div class="project-description">
+        Jednoduchá aplikace s frontendem a backendem využívající databázi MongoDB, nasazená do Kubernetes klastra.
+        </div>
+        <div class="project-link">
+        <a href="https://github.com/Jozefcvik/k8s-helm-kca-demo" target="_blank">🔗 Zobrazit projekt na GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="https://kca-demo.jozefcvik.com" target="_blank">🔗 Zobrazit aktuálně běžící projekt na Kubernetes (self-hosted)</a>
+        </div>
+    </div>
+
+    <!-- Project 2: Frontend React JS -->
+    <div class="project-card">
+        <div class="project-name">Frontend React JS aplikace</div>
+        <div class="project-area">Oblast: Kubernetes / Frontend</div>
+        <div class="project-date">Frontend vytvořen: 01/2024</div>
+        <div class="project-description">
+        Jednoduchý frontend projekt vytvořený v React JS, nasazený do Kubernetes klastra s využitím Nginx serveru.
+        </div>
+        <div class="project-link">
+        <a href="https://github.com/Jozefcvik/k8s-helm-geamsapp-only-frontend" target="_blank">🔗 Zobrazit projekt na GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="https://gems-app.jozefcvik.com" target="_blank">🔗 Zobrazit aktuálně běžící projekt na Kubernetes (self-hosted)</a>
+        </div>
+    </div>
+
+    <!-- ===== AREA Devops ===== -->
+    <div class="area-title">DevOps Projekty</div>
+    <div class="project-card">
+        <div class="project-name">CI/CD Demo – GitHub + Docker + ArgoCD + Kubernetes</div>
+        <div class="project-area">Oblast: DevOps / CI-CD</div>
+        <div class="project-date">Vytvořeno: 01/2026</div>
+        <div class="project-description">
+        Tento projekt představuje jednoduchou end-to-end GitOps CI/CD demo aplikaci. Demonstruje proces, při kterém se po pushi do GitHub repozitáře spustí GitHub Actions na lintování HTML a CSS, vytvoření a nahrání Docker obrazu do Docker Hub, automatická aktualizace Kubernetes manifestů a následné nasazení do Kubernetes pomocí ArgoCD. Projekt demonstruje kompletní GitOps workflow a automatické nasazení v Kubernetes klastru.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/cicd-github-docker-argocd-k8s-demo" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-name">CI/CD GitHub Docker Demo s manuálním schválením</div>
+        <div class="project-area">Oblast: DevOps / CI-CD</div>
+        <div class="project-date">Vytvořeno: 01/2026</div>
+        <div class="project-description">
+        Kompletní demonstrace Continuous Integration a Continuous Deployment pomocí GitHub Actions a Dockeru. Projekt obsahuje praktický CI/CD příklad pro statickou webovou stránku (HTML + CSS) prostřednictvím Dockeru a Nginx, s kontrolou kódu (lint) před buildem, manuálním schválením před pushem a automatickým nahráním Docker obrazu do Docker Hub po schválení. Projekt využívá GitHub repozitář, GitHub Actions, Docker Hub a ochranu produkčního prostředí pomocí manuálního schválení.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/cicd-github-docker-demo" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+    <div class="project-card">
+        <div class="project-name">Jenkins Pipeline pro automatické čištění dat</div>
+        <div class="project-area">Oblast: DevOps / Jenkins & Ansible</div>
+        <div class="project-date">Vytvořeno: 02/2025</div>
+        <div class="project-description">
+            Jenkins pipeline, která automatizuje čištění starých souborů a adresářů na cílových hostitelích pomocí Ansible. Pipeline je navržena pro spuštění tří po sobě jdoucích Ansible playbooků, zajišťujících strukturované logování, správu uchovávání dat a upozornění na smazané položky.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/jenkins-pipeline-for-automated-data-cleanup-with-ansible-scripts" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+
+
+    <!-- ===== AREA Cloud and Infrstructure ===== -->
+    <div class="area-title">Cloud & Infrastructure</div>
+    <div class="project-card">
+        <div class="project-name">Single Node Kubernetes - AWS EC2 (t3.small)</div>
+        <div class="project-area">Oblast: Cloud</div>
+        <div class="project-date">Vytvořeno: 01/2026</div>
+        <div class="project-description">
+            Kubernetes cluster nasazený na AWS EC2 s kubeadm, containerd, Calico, NGINX Ingress a HTTPS reverzní proxy s Let's Encrypt, ideální pro osobní projekty, portfolio a studium Kubernetes.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/Single-Node-Kubernetes-Cluster-On-AWS-EC2" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+
+    <!-- ===== AREA Automation ===== -->
+    <div class="area-title">Automation</div>
+    <div class="project-card">
+        <div class="project-name">IT Hardware Offboarding Automation</div>
+        <div class="project-area">Oblast: Programování / Python</div>
+        <div class="project-date">Datum vývoje: 10/2025</div>
+        <div class="project-description">
+        Python skript automatizuje načítávání přiděleného IT hardwaru z MS SQL databáze, generování přehledů pro jednotlivé zaměstnance a odesílání Excel příloh e-mailem spolu s krátkým shrnutím přímo v těle zprávy.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/python-hardware-offboarding-automation" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+
+
+    <!-- ===== AREA Web Development ===== -->
+    <div class="area-title">Webový vývoj</div>
+    <div class="project-card">
+        <div class="project-name">Gems Full Stack webová aplikace (MongoDB, Express, React, Node.js)</div>
+        <div class="project-area">Oblast: Webový vývoj / Full Stack aplikace</div>
+        <div class="project-date">Vytvořeno: 04/2024</div>
+        <div class="project-description">
+        Full-stack MERN (MongoDB, Express, React, Node.js) aplikace kontejnerizovaná pomocí Dockeru pro jednoduché nasazení a spuštění. Projekt vznikl během studia kurzu „React, NodeJS, Express & MongoDB – The MERN Fullstack Guide“ na platformě Udemy.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/GemsAppFullstack_MERN" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+    <div class="project-card">
+        <div class="project-name">Gems Full Stack webová aplikace (MongoDB, React, Spring Boot)</div>
+        <div class="project-area">Oblast: Webový vývoj / Full Stack aplikace</div>
+        <div class="project-date">Vytvořeno: 01/2024</div>
+        <div class="project-description">
+        Full-stack web projekt: Backend – MongoDB, Spring Boot; Frontend – React.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/GemsAppFullstack_Mongo_Spring_React" target="_blank">🔗 Zobrazit projekt na GitHub</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

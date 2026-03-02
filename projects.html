@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<title>Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+/* ===== HEADER NAVBAR ===== */
+header {
+    background: #1f2937;   /* dark slate blue */
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    gap: 100px;
+}
+
+header a {
+    color: #f9fafb;        /* soft white */
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+header a:hover {
+    color: #60a5fa;
+}
+
+/* ===== PAGE CONTAINER ===== */
+.page {
+    max-width: 1200px;
+    margin: 100px auto 40px auto;
+    padding: 20px;  /* rovnaké ako certificates.html */
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+/* ===== AREA TITLE ===== */
+.area-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #1f2937;
+    padding-bottom: 5px;
+}
+
+/* ===== PROJECT CARD ===== */
+.project-card {
+    background: #f9fafb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border-left: 5px solid #1f2937;
+    transition: 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.project-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.project-area, .project-date {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.project-description {
+    margin-bottom: 10px;
+}
+
+.project-link a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #2563eb;
+}
+
+.project-link a:hover {
+    text-decoration: underline;
+}
+
+
+.language-selector {
+    display: flex;         /* ⭐ Makes select align like links */
+    align-items: center;   /* ⭐ Ensures perfect vertical alignment */
+}
+
+.language-selector select {
+    background: #374151;   /* slightly lighter than header */
+    color: #f9fafb;
+    font-weight: 600;
+    font-size: 20px;
+    border: 1px solid #4b5563;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.language-selector select:hover {
+    color: #60a5fa;             /* same hover color as links */
+}
+
+.language-selector select:focus {
+    outline: none;              /* remove focus outline */
+    color: #60a5fa;
+}
+
+
+.lang-label {
+    font-weight: 500;
+    font-size: 18px;
+    color: #f9fafb; /* match your header text color */
+}
+
+
+
+
+@media (max-width: 768px) {
+    .page {
+        margin: 100px 10px 20px 10px;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="/">CV</a>
+    <a href="/certificates.html">CERTIFICATES</a>
+    <a href="/projects.html">PROJECTS</a>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="lang-select">
+            <option value="index.html">EN</option>
+            <option value="index-cz.html">CZ</option>
+            <option value="index-sk.html">SK</option>
+            <option value="index-de.html">DE</option>
+        </select>
+    </div>
+</header>
+
+<script>
+    const langSelect = document.getElementById('lang-select');
+
+    // Determine current page from URL
+    const path = window.location.pathname.toLowerCase();
+
+    if (path.includes('-sk.html')) {
+        langSelect.value = 'index-sk.html';
+    } else if (path.includes('-cz.html')) {
+        langSelect.value = 'index-cz.html';
+    } else if (path.includes('-de.html')) {
+        langSelect.value = 'index-de.html';
+    } else {
+        langSelect.value = 'index.html'; // default EN
+    }
+
+    // Change page on selection
+    langSelect.addEventListener('change', function() {
+        const selectedPage = this.value;
+        window.location.href = selectedPage;
+    });
+</script>
+
+
+<div class="page">
+
+<!-- ===== AREA: Kubernetes Projects ===== -->
+<div class="area-title">Kubernetes Projects</div>
+
+    <!-- Project 1: Fullstack App -->
+    <div class="project-card">
+        <div class="project-name">Simple Frontend + Backend MongoDB App</div>
+        <div class="project-area">Area: Kubernetes / Fullstack</div>
+        <div class="project-date">Created: 01/2026</div>
+        <div class="project-description">
+            A simple application with a frontend and backend using a MongoDB database, deployed to a Kubernetes cluster.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/k8s-helm-kca-demo" target="_blank">🔗 View project on GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <a href="https://kca-demo.jozefcvik.com" target="_blank">🔗 View project currently running on Kubernetes (self-hosted)</a>
+        </div>
+    </div>
+
+    <!-- Project 2: Frontend React JS -->
+    <div class="project-card">
+        <div class="project-name">Frontend React JS App</div>
+        <div class="project-area">Area: Kubernetes / Frontend</div>
+        <div class="project-date">Frontend created: 01/2024</div>
+        <div class="project-description">
+            A simple frontend project created in React JS, deployed to a Kubernetes cluster using an Nginx server.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/k8s-helm-geamsapp-only-frontend" target="_blank">🔗 View project on GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <a href="https://gems-app.jozefcvik.com" target="_blank">🔗 View project currently running on Kubernetes (self-hosted)</a>
+        </div>
+    </div>
+
+
+    <!-- ===== AREA Devops ===== -->
+    <div class="area-title">DevOps Projects</div>
+    <div class="project-card">
+        <div class="project-name">CI/CD Demo – GitHub + Docker + ArgoCD + Kubernetes</div>
+        <div class="project-area">Area: DevOps / CI-CD</div>
+        <div class="project-date">Created: 01/2026</div>
+        <div class="project-description">
+            This project represents a simple end-to-end GitOps CI/CD demo application. It demonstrates a workflow where a push to the GitHub repository triggers GitHub Actions to lint HTML and CSS, build and upload a Docker image to Docker Hub, automatically update Kubernetes manifests, and subsequently deploy to Kubernetes using ArgoCD. The project demonstrates a full GitOps workflow and automated deployment in a Kubernetes cluster.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/cicd-github-docker-argocd-k8s-demo" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+
+    <div class="project-card">
+        <div class="project-name">CI/CD GitHub Docker Demo with Manual Approval</div>
+        <div class="project-area">Area: DevOps / CI-CD</div>
+        <div class="project-date">Created: 01/2026</div>
+        <div class="project-description">
+            A complete demonstration of Continuous Integration and Continuous Deployment using GitHub Actions and Docker. The project includes a practical CI/CD example for a static website (HTML + CSS) via Docker and Nginx, with code linting before build, manual approval before push, and automatic upload of the Docker image to Docker Hub after approval. The project uses a GitHub repository, GitHub Actions, Docker Hub, and production environment protection via manual approval.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/cicd-github-docker-demo" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="project-name">Jenkins Pipeline for Automated Data Cleanup</div>
+        <div class="project-area">Area: DevOps / Jenkins & Ansible</div>
+        <div class="project-date">Created: 02/2025</div>
+        <div class="project-description">
+            A Jenkins pipeline that automates the cleanup of old files and directories on target hosts using Ansible. The pipeline is designed to execute three sequential Ansible playbooks, ensuring structured logging, retention management, and notifications for deleted items.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/jenkins-pipeline-for-automated-data-cleanup-with-ansible-scripts" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+
+    <!-- ===== AREA Cloud and Infrstructure ===== -->
+    <div class="area-title">Cloud & Infrastructure</div>
+    <div class="project-card">
+        <div class="project-name">Single Node Kubernetes - AWS EC2 (t3.small)</div>
+        <div class="project-area">Area: Cloud</div>
+        <div class="project-date">Created: 01/2026</div>
+        <div class="project-description">
+            Kubernetes cluster deployed to AWS EC2 with kubeadm, containerd, Calico, NGINX Ingress, and HTTPS reverse proxy with Let’s Encrypt, ideal for personal projects, portfolios, and learning Kubernetes.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/Single-Node-Kubernetes-Cluster-On-AWS-EC2" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+
+    <!-- ===== AREA Automation ===== -->
+    <div class="area-title">Automation</div>
+    <div class="project-card">
+        <div class="project-name">IT Hardware Offboarding Automation</div>
+        <div class="project-area">Area: Programming / Python</div>
+        <div class="project-date">Created: 10/2025</div>
+        <div class="project-description">
+            A Python script that automates retrieving assigned IT hardware from an MS SQL database, generating reports for individual employees, and sending Excel attachments via email along with a short summary directly in the message body.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/python-hardware-offboarding-automation" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+
+        <!-- ===== AREA Web Development ===== -->
+    <div class="area-title">Web Development</div>
+    <div class="project-card">
+        <div class="project-name">Gems Full Stack App (MongoDB, Express, React, Node.js)</div>
+        <div class="project-area">Area: Web Development / Full Stack</div>
+        <div class="project-date">Created: 04/2024</div>
+        <div class="project-description">
+            Full-stack MERN (MongoDB, Express, React, Node.js) application containerized with Docker for easy deployment and execution. The project was created during the course “React, NodeJS, Express & MongoDB – The MERN Fullstack Guide” on Udemy.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/GemsAppFullstack_MERN" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+    <div class="project-card">
+        <div class="project-name">Gems Full Stack App (MongoDB, React, Spring Boot)</div>
+        <div class="project-area">Area: Web Development / Full Stack</div>
+        <div class="project-date">Created: 01/2024</div>
+        <div class="project-description">
+            Full-stack web project: Backend – MongoDB, Spring Boot; Frontend – React.
+        </div>
+        <div class="project-link">
+            <a href="https://github.com/Jozefcvik/GemsAppFullstack_Mongo_Spring_React" target="_blank">🔗 View project on GitHub</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

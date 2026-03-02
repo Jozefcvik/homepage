@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lebenslauf</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 400;  /* default normal text */
+    line-height: 1.5;
+    color: #1f2937;    /* dark slate gray for readability */
+}
+
+
+.page {
+    width: 250mm;
+    min-height: 297mm;
+    /* margin: 50px auto 20px auto; */
+    margin: 100px auto 40px auto; /* space under fixed navbar */
+    background: white;
+    display: flex;
+    position: relative;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+/* ===== VERTICAL DIVIDER ===== */
+.page::before {
+    content: "";
+    position: absolute;
+    left: 40%;
+    top: 4%;
+    height: 92%;
+    width: 1px;
+    background: #999;
+}
+
+/* ===== COLUMNS ===== */
+.left-column {
+    width: 40%;
+    padding: 40px 40px;
+    box-sizing: border-box;
+    position: relative;   /* ADD THIS */
+}
+
+.right-column {
+    width: 60%;
+    padding: 40px 40px;
+    box-sizing: border-box;
+}
+
+/* ===== SECTION STYLE ===== */
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.section::before {
+    content: "";
+    display: block;
+    width: 98%;
+    height: 1px;
+    background: #bbb;
+    margin-bottom: 15px;
+}
+
+/* ===== NAME STYLE ===== */
+.name {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 320px;
+    margin-bottom: 15px;
+    margin-left: 15px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+
+/* ===== LISTS ===== */
+ul {
+    padding-left: 18px;
+    margin: 5px 0;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* ===== JOB BLOCK ===== */
+.job {
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.job-title {
+    font-weight: bold;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.job-company {
+    font-size: 15px;
+    color: #555;
+}
+
+.job-date {
+    font-size: 13px;
+    color: #777;
+}
+
+.job-desc {
+    text-align: justify;
+    font-size: 15px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.profil-p {
+    text-align: justify;
+    text-indent: 2em;
+    line-height: 1.2;
+    font-size: 15px;
+}
+
+/* ===== NEW CHANGES ===== */
+
+.profile-photo {
+    position: absolute;
+    top: 50px;
+    left: 70px;
+    width: 240px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.ul-list {
+    list-style-type: disc;   /* solid round bullet (•) */
+    padding-left: 20px;      /* space for bullets */
+    margin-left: 15px;
+    font-size: 15px;
+}
+
+/* Nested sub-list uses hollow circles */
+.ul-sublist {
+    list-style-type: circle; /* hollow circle (o) */
+    padding-left: 20px;      /* indentation for sub-items */
+    font-size: 15px;
+}
+
+/* ===== HEADER NAVBAR ===== */
+header {
+    background: #1f2937;   /* dark slate blue */
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    gap: 100px;
+}
+
+header a {
+    color: #f9fafb;        /* soft white */
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+header a:hover {
+    color: #60a5fa;        /* soft blue hover */
+}
+
+
+
+.language-selector {
+    display: flex;         /* ⭐ Makes select align like links */
+    align-items: center;   /* ⭐ Ensures perfect vertical alignment */
+}
+
+.language-selector select {
+    background: #374151;   /* slightly lighter than header */
+    color: #f9fafb;
+    font-weight: 600;
+    font-size: 20px;
+    border: 1px solid #4b5563;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.language-selector select:hover {
+    color: #60a5fa;             /* same hover color as links */
+}
+
+.language-selector select:focus {
+    outline: none;              /* remove focus outline */
+    color: #60a5fa;
+}
+
+
+.lang-label {
+    font-weight: 500;
+    font-size: 18px;
+    color: #f9fafb; /* match your header text color */
+}
+
+.ul-list-lang {
+    list-style-type: disc;   /* solid round bullet (•) */
+    list-style-position: outside;  /* bullet outside the text */
+    padding-left: 40px;      /* space for bullets */
+    margin-left: 15px;
+    font-size: 15px;
+}
+
+.lang {
+    letter-spacing: 1.5px; /* adjust the value as needed */
+    margin-bottom: 5px;    /* optional: space between list items */
+    margin-left: 10px;
+}
+
+
+
+/*------------------------
+
+
+
+/* ===== PRINT FRIENDLY ===== */
+
+
+@media print {
+    /* General body settings for print */
+    body {
+        background: white;
+        margin: 0;
+    }
+
+    /* Hide navbar */
+    header {
+        display: none;
+    }
+
+    /* Page as a single A4 page */
+    .page {
+        width: 210mm;          /* A4 width */
+        height: 297mm;         /* A4 height */
+        margin: 0;             /* no page margin */
+        box-shadow: none;
+        border-radius: 0;
+        display: flex;         /* keep columns side by side */
+        flex-direction: row;
+        page-break-inside: avoid; /* prevent breaking inside page */
+    }
+
+    /* Keep left and right columns proportioned */
+    .left-column {
+        width: 40%;
+        padding: 20px;
+    }
+
+    .right-column {
+        width: 60%;
+        padding: 20px;
+    }
+
+    /* Adjust images to fit the page */
+    .profile-photo, img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Hide vertical divider for print */
+    .page::before {
+        display: none;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header>
+    <a href="/index-de.html">LEBENSLAUF</a>
+    <a href="/certificates-de.html">ZERTIFIKATE</a>
+    <a href="/projects-de.html">PROJEKTE</a>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="lang-select">
+            <option value="index.html">EN</option>
+            <option value="index-cz.html">CZ</option>
+            <option value="index-sk.html">SK</option>
+            <option value="index-de.html">DE</option>
+        </select>
+    </div>
+</header>
+
+<script>
+    const langSelect = document.getElementById('lang-select');
+
+    // Determine current page from URL
+    const path = window.location.pathname.toLowerCase();
+
+    if (path.includes('-sk.html')) {
+        langSelect.value = 'index-sk.html';
+    } else if (path.includes('-cz.html')) {
+        langSelect.value = 'index-cz.html';
+    } else if (path.includes('-de.html')) {
+        langSelect.value = 'index-de.html';
+    } else {
+        langSelect.value = 'index.html'; // default EN
+    }
+
+    // Change page on selection
+    langSelect.addEventListener('change', function() {
+        const selectedPage = this.value;
+        window.location.href = selectedPage;
+    });
+</script>
+
+<div class="page">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+    <div style="display: flex; justify-content: center;">
+        <img src="JozefCvik.jpg" alt="Profile Photo" class="profile-photo">
+	    <div class="name">Ing. Jozef Cvik</div>
+    </div>
+
+        <div class="section">
+            <div class="section-title">Kontakt</div>
+    
+                <div style="display: flex; justify-content: flex-end;">
+                    <table style="font-size: 16px; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 6px 10px;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </td>
+                            <td style="padding: 6px 10px;">
+                                93049 Regensburg, Deutschland
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 6px 10px;">
+                                <i class="fas fa-phone"></i>
+                            </td>
+                            <td style="padding: 6px 10px;">
+                                +421 948 248233
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 6px 10px;">
+                                <i class="fas fa-envelope"></i>
+                            </td>
+                            <td style="padding: 6px 10px;">
+                                jozefcvik@gmail.com
+                            </td>
+                        </tr>
+                    </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Kenntnisse</div>
+            <ul class="ul-list";>
+                <li>Fortgeschrittene Kenntnisse in:</li> 
+                <ul class="ul-sublist">
+                    <li>Linux (Red Hat, Ubuntu)</li>
+                    <li>Windows Server</li>
+                    <li>Bash, PowerShell</li>
+                    <li>Virtualisierung (VMware)</li>
+                    <li>Datenbanken und SQL (MS SQL, PostgreSQL, MongoDB)</li>
+                    <li>Computernetzwerke (TCP/IP, DNS, HTTP/S, Firewalls)</li>
+                    <li>IT-Hardware</li>
+                </ul>
+
+                <li style="margin-top: 10px;">Grundkenntnisse in:</li>
+                <ul class="ul-sublist">
+                    <li>Docker, Kubernetes, Podman</li>
+                    <li>Jenkins, GitHub</li>
+                    <li>AWS, Azure</li>
+                    <li>Git, GitLab</li>
+                    <li>Grafana, Prometheus</li>
+                    <li>Terraform</li>
+                    <li>Programmierung (Python, HTML, CSS, JavaScript, PHP, React, Java)</li>
+                </ul>
+
+                <li style="margin-top: 10px;">Problemlösungsfähigkeiten</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Sprachen</div>
+            <ul class="ul-list-lang">
+                <li class="lang">Englisch – B2</li> 
+                <li class="lang">Deutsch – B2</li>
+                <li class="lang">Tschechisch – C1</li>
+                <li class="lang">Slowakisch – Muttersprache</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+        <div class="section">
+            <div class="section-title">Profil</div>
+            <p class="profil-p">
+                Erfahrener IT-Administrator mit Spezialisierung auf Linux- (Ubuntu, Red Hat) und Windows-Server-Systemadministration, IT-Netzwerke und Speicherlösungen, mit einer umfassenden Grundlage in der Programmierung (SQL, JavaScript, Python, Java, HTML und CSS). Im vergangenen Jahr habe ich durch Selbststudium erfolgreich die Zertifizierungen <b>Certified Kubernetes Administrator</b>, <b>GitHub Actions (GH-200)</b> und <b>RHCSA (Red Hat Certified System Administrator)</b> erworben.
+            </p>
+
+            <p class="profil-p">
+                Aufbauend auf einer soliden IT-Grundlage entwickle ich weiterhin meine Expertise in Kubernetes und DevOps, insbesondere im Umgang mit CI/CD-Tools (Jenkins, GitLab, GitHub), Konfigurations- und Infrastrukturmanagement-Tools (Ansible, Terraform), Containern und Orchestrierung (Docker, Kubernetes) sowie Überwachungs- und Logging-Tools wie Prometheus und Grafana. In den kommenden Monaten plane ich den Erwerb der Zertifizierung <b>AWS Certified Solutions Architect</b>. Ich bilde mich hauptsächlich über Plattformen wie Udemy und YouTube weiter.
+            </p>
+
+            <p class="profil-p">
+                Ich bin verantwortungsbewusst, teamorientiert und motiviert, mich kontinuierlich fachlich weiterzuentwickeln. Ich arbeite gerne an technisch herausfordernden Aufgaben und trage aktiv zu Innovations- und Verbesserungsinitiativen bei.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Berufserfahrung</div>
+
+            <div class="job">
+                <div class="job-title">IT-Administrator + Level-1-IT-Support</div>
+                <div class="job-company">AVL Software and Functions GmbH, Regensburg, Deutschland</div>
+                <div class="job-date">02/2018 – Gegenwart</div>
+                <div class="job-desc">
+                    Installation und Verwaltung von virtuellen und physischen Linux- (Jenkins, Ansible, Docker) und Windows-Servern. Administration, Backup und Wiederherstellung von Daten (DELL PowerScale, NetApp) und Datenbanksystemen (MS SQL, PostgreSQL). Überwachung und Wartung von Computernetzwerken und Druckern. Installation und Verwaltung von Arbeitsstationen. Bereitstellung von IT-Support und Arbeit mit einem Ticketsystem.
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-title">Acer Notebook-PC-Techniker</div>
+                <div class="job-company">Expertum GmbH, Hamburg, Deutschland</div>
+                <div class="job-date">01/2015 – 05/2017</div>
+                <div class="job-desc">
+                    Fehlerdiagnose basierend auf Fehlerbeschreibungen, Austausch defekter Komponenten, Installation von Software und Betriebssystemen sowie Dokumentation des Reparaturprozesses.
+                </div>
+            </div>
+
+            <div class="job" style="margin-bottom: 30px;">
+                <div class="job-title">IT-Administrator</div>
+                <div class="job-company">Ministerium für Kultur der Slowakischen Republik, Bratislava, Slowakei</div>
+                <div class="job-date">06/2012 – 07/2014</div>
+                <div class="job-desc">
+                    Überwachung und Wartung von Computernetzwerken, Servern und Druckern. Verwaltung von Firewalls und Backups, Vorbereitung von Arbeitsstationen einschließlich Installation und Wartung von Hardware und Software.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Bildung</div>
+            <div class="job">
+                <div class="job-title">Masterabschluss – IT-Management</div>
+                <div class="job-company">Universität Žilina, Fakultät für Management und Informatik</div>
+                <div class="job-company">Žilina, Slowakei</div>
+                <div class="job-date">2006 – 2008 (2-jähriges Vollzeitstudium)</div>
+
+                <div class="job-title" style="margin-top: 15px;">Bachelorabschluss – Informatik</div>
+                <div class="job-company">Universität Žilina, Fakultät für Management und Informatik</div>
+                <div class="job-company">Prievidza, Slowakei</div>
+                <div class="job-date">2002 – 2005 (3-jähriges Vollzeitstudium)</div>
+
+                <div class="job-title" style="margin-top: 15px;">Abitur – Leistungselektronik</div>
+                <div class="job-company">Sekundäre Berufsschule für Elektrotechnik</div>
+                <div class="job-company">Nové Zámky, Slowakei</div>
+                <div class="job-date">1998 – 2002 (4-jähriges Vollzeitstudium)</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

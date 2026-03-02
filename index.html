@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CV</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* ===== GLOBAL ===== */
+      body {
+        margin: 0;
+        background: #e5e5e5;
+        font-family: "Roboto", Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #1f2937;
+      }
+
+      .page {
+        width: 250mm;
+        min-height: 297mm;
+        margin: 100px auto 40px auto;
+        background: white;
+        display: flex;
+        position: relative;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        left: 40%;
+        top: 4%;
+        height: 92%;
+        width: 1px;
+        background: #999;
+      }
+
+      .left-column {
+        width: 40%;
+        padding: 40px;
+        box-sizing: border-box;
+        position: relative;
+      }
+
+      .right-column {
+        width: 60%;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        margin-top: 20px;
+        font-size: 20px;
+      }
+
+      .section::before {
+        content: "";
+        display: block;
+        width: 98%;
+        height: 1px;
+        background: #bbb;
+        margin-bottom: 15px;
+      }
+
+      .name {
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: 320px;
+        margin-bottom: 15px;
+        margin-left: 15px;
+        text-align: center;
+        letter-spacing: 2px;
+      }
+
+      ul {
+        padding-left: 18px;
+        margin: 5px 0;
+      }
+
+      li {
+        margin-bottom: 5px;
+      }
+
+      .job {
+        margin-bottom: 20px;
+        margin-left: 20px;
+      }
+
+      .job-title {
+        font-weight: bold;
+        font-size: 17px;
+        line-height: 1.5;
+        margin-top: 5px;
+      }
+
+      .job-company {
+        font-size: 15px;
+        color: #555;
+      }
+
+      .job-date {
+        font-size: 13px;
+        color: #777;
+      }
+
+      .job-desc {
+        text-align: justify;
+        font-size: 15px;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .profil-p {
+        text-align: justify;
+        text-indent: 2em;
+        line-height: 1.2;
+        font-size: 15px;
+      }
+
+      .profile-photo {
+        position: absolute;
+        top: 50px;
+        left: 70px;
+        width: 240px;
+        height: auto;
+        object-fit: cover;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .ul-list {
+        list-style-type: disc;
+        padding-left: 20px;
+        margin-left: 15px;
+        font-size: 15px;
+      }
+
+      .ul-sublist {
+        list-style-type: circle;
+        padding-left: 20px;
+        font-size: 15px;
+      }
+
+      header {
+        background: #1f2937;
+        padding: 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 100px;
+      }
+
+      header a {
+        color: #f9fafb;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+      }
+
+      header a:hover {
+        color: #60a5fa;
+      }
+
+      .language-selector {
+        display: flex;
+        align-items: center;
+      }
+
+      .language-selector select {
+        background: #374151;
+        color: #f9fafb;
+        font-weight: 600;
+        font-size: 20px;
+        border: 1px solid #4b5563;
+        cursor: pointer;
+        padding: 6px 12px;
+        border-radius: 6px;
+      }
+
+      .language-selector select:hover,
+      .language-selector select:focus {
+        color: #60a5fa;
+        outline: none;
+      }
+
+      .lang-label {
+        font-weight: 500;
+        font-size: 18px;
+        color: #f9fafb;
+      }
+
+      .ul-list-lang {
+        list-style-type: disc;
+        list-style-position: outside;
+        padding-left: 40px;
+        margin-left: 15px;
+        font-size: 15px;
+      }
+
+      .lang {
+        letter-spacing: 1.5px;
+        margin-bottom: 5px;
+        margin-left: 10px;
+      }
+
+      @media print {
+        body {
+          background: white;
+          margin: 0;
+        }
+
+        header {
+          display: none;
+        }
+
+        .page {
+          width: 210mm;
+          height: 297mm;
+          margin: 0;
+          box-shadow: none;
+          border-radius: 0;
+          display: flex;
+          flex-direction: row;
+          page-break-inside: avoid;
+        }
+
+        .left-column {
+          width: 40%;
+          padding: 20px;
+        }
+
+        .right-column {
+          width: 60%;
+          padding: 20px;
+        }
+
+        .profile-photo,
+        img {
+          max-width: 100%;
+          height: auto;
+        }
+
+        .page::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">CV</a>
+      <a href="/certificates.html">CERTIFICATES</a>
+      <a href="/projects.html">PROJECTS</a>
+
+      <div class="language-selector">
+        <select id="lang-select">
+          <option value="index.html">EN</option>
+          <option value="index-cz.html">CZ</option>
+          <option value="index-sk.html">SK</option>
+          <option value="index-de.html">DE</option>
+        </select>
+      </div>
+    </header>
+
+    <script>
+      const langSelect = document.getElementById("lang-select");
+      const path = window.location.pathname.toLowerCase();
+
+      if (path.includes("-sk.html")) langSelect.value = "index-sk.html";
+      else if (path.includes("-cz.html")) langSelect.value = "index-cz.html";
+      else if (path.includes("-de.html")) langSelect.value = "index-de.html";
+      else langSelect.value = "index.html";
+
+      langSelect.addEventListener("change", function () {
+        window.location.href = this.value;
+      });
+    </script>
+
+    <div class="page">
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
+        <div style="display: flex; justify-content: center">
+          <img src="JozefCvik.jpg" alt="Profile Photo" class="profile-photo" />
+          <div class="name">Ing. Jozef Cvik</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Contact</div>
+          <div style="display: flex; justify-content: flex-end">
+            <table style="font-size: 16px; border-collapse: collapse">
+              <tr>
+                <td style="padding: 6px 10px">
+                  <i class="fas fa-map-marker-alt"></i>
+                </td>
+                <td style="padding: 6px 10px">93049 Regensburg, Germany</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 10px"><i class="fas fa-phone"></i></td>
+                <td style="padding: 6px 10px">+421 948 248233</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 10px">
+                  <i class="fas fa-envelope"></i>
+                </td>
+                <td style="padding: 6px 10px">jozefcvik@gmail.com</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Skills</div>
+          <ul class="ul-list">
+            <li>
+              Intermediate knowledge in:
+              <ul class="ul-sublist">
+                <li>Linux (Red Hat, Ubuntu)</li>
+                <li>Windows Server</li>
+                <li>Bash, PowerShell</li>
+                <li>Virtualization (VMware)</li>
+                <li>Databases and SQL (MS SQL, PostgreSQL, MongoDB)</li>
+                <li>Computer networks (TCP/IP, DNS, HTTP/S, firewalls)</li>
+                <li>IT hardware</li>
+              </ul>
+            </li>
+            <li style="margin-top: 10px">
+              Basic knowledge in:
+              <ul class="ul-sublist">
+                <li>Docker, Kubernetes, Podman</li>
+                <li>Jenkins, GitHub</li>
+                <li>AWS, Azure</li>
+                <li>Git, GitLab</li>
+                <li>Grafana, Prometheus</li>
+                <li>Terraform</li>
+                <li>
+                  Programming (Python, HTML, CSS, JavaScript, PHP, React, Java)
+                </li>
+              </ul>
+            </li>
+            <li style="margin-top: 10px">Problem-solving skills</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Languages</div>
+          <ul class="ul-list-lang">
+            <li class="lang">English – B2</li>
+            <li class="lang">German – B2</li>
+            <li class="lang">Czech – C1</li>
+            <li class="lang">Slovak – Native</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-column">
+        <div class="section">
+          <div class="section-title">Profile</div>
+          <p class="profil-p">
+            Experienced IT Administrator specializing in Linux (Ubuntu, Red Hat)
+            and Windows Server system administration, IT networks, and storage
+            solutions, with a comprehensive foundation in programming (SQL,
+            JavaScript, Python, Java, HTML, and CSS). Over the past year,
+            through self-study, I have successfully obtained the
+            <b>Certified Kubernetes Administrator</b>,
+            <b>GitHub Actions (GH-200)</b>, and
+            <b>RHCSA (Red Hat Certified System Administrator)</b>
+            certifications.
+          </p>
+          <p class="profil-p">
+            Building on a strong IT foundation, I continue to develop my
+            expertise in Kubernetes and DevOps, particularly working with CI/CD
+            tools (Jenkins, GitLab, GitHub), configuration and infrastructure
+            management tools (Ansible, Terraform), containers and orchestration
+            (Docker, Kubernetes), as well as monitoring and logging tools such
+            as Prometheus and Grafana. In the coming months, I plan to obtain
+            the <b>AWS Certified Solutions Architect</b> certification. I
+            primarily pursue further education through platforms such as Udemy
+            and YouTube.
+          </p>
+          <p class="profil-p">
+            I am responsible, team-oriented, and motivated toward continuous
+            professional growth. I enjoy engaging in technically challenging
+            tasks and actively contributing to innovation and improvement
+            initiatives.
+          </p>
+        </div>
+        <!-- Work Experience and Education sections can continue similarly, indented properly -->
+      </div>
+    </div>
+  </body>
+</html>
