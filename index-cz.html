@@ -1,498 +1,531 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Životopis</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Životopis</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
-<style>
-/* ===== GLOBAL ===== */
-body {
-    margin: 0;
-    background: #e5e5e5;
-    font-family: 'Roboto', Arial, sans-serif;
-    font-weight: 400;  /* default normal text */
-    line-height: 1.5;
-    color: #1f2937;    /* dark slate gray for readability */
-}
-
-
-.page {
-    width: 250mm;
-    min-height: 297mm;
-    /* margin: 50px auto 20px auto; */
-    margin: 100px auto 40px auto; /* space under fixed navbar */
-    background: white;
-    display: flex;
-    position: relative;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    border-radius: 8px;
-}
-
-/* ===== VERTICAL DIVIDER ===== */
-.page::before {
-    content: "";
-    position: absolute;
-    left: 40%;
-    top: 4%;
-    height: 92%;
-    width: 1px;
-    background: #999;
-}
-
-/* ===== COLUMNS ===== */
-.left-column {
-    width: 40%;
-    padding: 40px 40px;
-    box-sizing: border-box;
-    position: relative;   /* ADD THIS */
-}
-
-.right-column {
-    width: 60%;
-    padding: 40px 40px;
-    box-sizing: border-box;
-}
-
-/* ===== SECTION STYLE ===== */
-.section {
-    margin-bottom: 30px;
-}
-
-.section-title {
-    font-weight: bold;
-    margin-bottom: 10px;
-    margin-top: 20px;
-    font-size: 20px;
-}
-
-.section::before {
-    content: "";
-    display: block;
-    width: 98%;
-    height: 1px;
-    background: #bbb;
-    margin-bottom: 15px;
-}
-
-/* ===== NAME STYLE ===== */
-.name {
-    font-size: 28px;
-    font-weight: bold;
-    margin-top: 320px;
-    margin-bottom: 15px;
-    margin-left: 15px;
-    text-align: center;
-    letter-spacing: 2px;
-}
-
-
-/* ===== LISTS ===== */
-ul {
-    padding-left: 18px;
-    margin: 5px 0;
-}
-
-li {
-    margin-bottom: 5px;
-}
-
-/* ===== JOB BLOCK ===== */
-.job {
-    margin-bottom: 20px;
-    margin-left: 20px;
-}
-
-.job-title {
-    font-weight: bold;
-    font-size: 17px;
-    line-height: 1.5;
-    margin-top: 5px;
-}
-
-.job-company {
-    font-size: 15px;
-    color: #555;
-}
-
-.job-date {
-    font-size: 13px;
-    color: #777;
-}
-
-.job-desc {
-    text-align: justify;
-    font-size: 15px;
-    margin-top: 5px;
-    margin-bottom: 20px;
-    line-height: 1.2;
-}
-
-.profil-p {
-    text-align: justify;
-    text-indent: 2em;
-    line-height: 1.2;
-    font-size: 15px;
-}
-
-/* ===== NEW CHANGES ===== */
-
-.profile-photo {
-    position: absolute;
-    top: 50px;
-    left: 70px;
-    width: 240px;
-    height: auto;
-    object-fit: cover;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-.ul-list {
-    list-style-type: disc;   /* solid round bullet (•) */
-    padding-left: 20px;      /* space for bullets */
-    margin-left: 15px;
-    font-size: 15px;
-}
-
-/* Nested sub-list uses hollow circles */
-.ul-sublist {
-    list-style-type: circle; /* hollow circle (o) */
-    padding-left: 20px;      /* indentation for sub-items */
-    font-size: 15px;
-}
-
-/* ===== HEADER NAVBAR ===== */
-header {
-    background: #1f2937;   /* dark slate blue */
-    padding: 20px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    font-size: 20px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center; 
-    gap: 100px;
-}
-
-header a {
-    color: #f9fafb;        /* soft white */
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-}
-
-header a:hover {
-    color: #60a5fa;        /* soft blue hover */
-}
-
-
-
-.language-selector {
-    display: flex;         /* ⭐ Makes select align like links */
-    align-items: center;   /* ⭐ Ensures perfect vertical alignment */
-}
-
-.language-selector select {
-    background: #374151;   /* slightly lighter than header */
-    color: #f9fafb;
-    font-weight: 600;
-    font-size: 20px;
-    border: 1px solid #4b5563;
-    cursor: pointer;
-    padding: 6px 12px;
-    border-radius: 6px;
-}
-
-.language-selector select:hover {
-    color: #60a5fa;             /* same hover color as links */
-}
-
-.language-selector select:focus {
-    outline: none;              /* remove focus outline */
-    color: #60a5fa;
-}
-
-
-.lang-label {
-    font-weight: 500;
-    font-size: 18px;
-    color: #f9fafb; /* match your header text color */
-}
-
-.ul-list-lang {
-    list-style-type: disc;   /* solid round bullet (•) */
-    list-style-position: outside;  /* bullet outside the text */
-    padding-left: 40px;      /* space for bullets */
-    margin-left: 15px;
-    font-size: 15px;
-}
-
-.lang {
-    letter-spacing: 1.5px; /* adjust the value as needed */
-    margin-bottom: 5px;    /* optional: space between list items */
-    margin-left: 10px;
-}
-
-
-
-/*------------------------
-
-
-
-/* ===== PRINT FRIENDLY ===== */
-
-
-@media print {
-    /* General body settings for print */
-    body {
-        background: white;
+    <style>
+      /* ===== GLOBAL ===== */
+      body {
         margin: 0;
-    }
+        background: #e5e5e5;
+        font-family: "Roboto", Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #1f2937;
+      }
 
-    /* Hide navbar */
-    header {
-        display: none;
-    }
+      .page {
+        width: 250mm;
+        min-height: 297mm;
+        margin: 100px auto 40px auto; /* Space under fixed navbar */
+        background: white;
+        display: flex;
+        position: relative;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+      }
 
-    /* Page as a single A4 page */
-    .page {
-        width: 210mm;          /* A4 width */
-        height: 297mm;         /* A4 height */
-        margin: 0;             /* no page margin */
-        box-shadow: none;
-        border-radius: 0;
-        display: flex;         /* keep columns side by side */
-        flex-direction: row;
-        page-break-inside: avoid; /* prevent breaking inside page */
-    }
+      /* ===== VERTICAL DIVIDER ===== */
+      .page::before {
+        content: "";
+        position: absolute;
+        left: 40%;
+        top: 4%;
+        height: 92%;
+        width: 1px;
+        background: #999;
+      }
 
-    /* Keep left and right columns proportioned */
-    .left-column {
+      /* ===== COLUMNS ===== */
+      .left-column {
         width: 40%;
-        padding: 20px;
-    }
+        padding: 40px;
+        box-sizing: border-box;
+        position: relative;
+      }
 
-    .right-column {
+      .right-column {
         width: 60%;
-        padding: 20px;
-    }
+        padding: 40px;
+        box-sizing: border-box;
+      }
 
-    /* Adjust images to fit the page */
-    .profile-photo, img {
-        max-width: 100%;
+      /* ===== SECTION STYLE ===== */
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        margin-top: 10px;
+        font-size: 23px;
+      }
+
+      .section::before {
+        content: "";
+        display: block;
+        width: 98%;
+        height: 1px;
+        background: #bbb;
+        margin-bottom: 15px;
+      }
+
+      /* ===== HEADER PROFILE INFO ===== */
+      .profile-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+        margin-top: 10px;
+      }
+
+      .profile-photo {
+        width: 200px;
         height: auto;
-    }
+        object-fit: cover;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 15px;
+      }
 
-    /* Hide vertical divider for print */
-    .page::before {
-        display: none;
-    }
-}
+      .name {
+        font-size: 26px;
+        font-weight: bold;
+        text-align: center;
+        letter-spacing: 1px;
+        color: #1f2937;
+      }
 
-</style>
+      /* ===== LISTS ===== */
+      ul {
+        padding-left: 18px;
+        margin: 5px 0;
+      }
 
-</head>
+      li {
+        margin-bottom: 5px;
+      }
 
+      /* ===== JOB BLOCK ===== */
+      .job {
+        margin-bottom: 20px;
+        margin-left: 20px;
+      }
 
-<body>
+      .job-title {
+        font-weight: bold;
+        font-size: 17px;
+        line-height: 1.5;
+        margin-top: 5px;
+      }
 
-<header>
-    <a href="/index-cz.html">ŽIVOTOPIS</a>
-    <a href="/certificates-cz.html">CERTIFIKÁTY</a>
-    <a href="/projects-cz.html">PROJEKTY</a>
+      .job-company {
+        font-size: 16px;
+        color: #555;
+      }
 
-    <!-- Language Selector -->
-    <div class="language-selector">
+      .job-date {
+        font-size: 15px;
+        color: #777;
+      }
+
+      .job-desc {
+        text-align: justify;
+        font-size: 16px;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        line-height: 1.3;
+      }
+
+      .profil-p {
+        text-align: justify;
+        line-height: 1.3;
+        font-size: 17px;
+        margin-left: 20px;
+      }
+
+      /* ===== LIST CUSTOM STYLES ===== */
+      .ul-list {
+        list-style-type: disc;
+        padding-left: 20px;
+        margin-left: 5px;
+        font-size: 16px;
+      }
+
+      .ul-sublist {
+        list-style-type: circle;
+        padding-left: 20px;
+        font-size: 16px;
+        margin-top: 5px;
+      }
+
+      .sub-level-2 {
+        list-style-type: square;
+        padding-left: 20px;
+        margin-top: 3px;
+      }
+
+      /* ===== HEADER NAVBAR ===== */
+      header {
+        background: #1f2937;
+        padding: 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        font-size: 22px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 100px;
+        box-sizing: border-box;
+      }
+
+      header a {
+        color: #f9fafb;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+      }
+
+      header a:hover {
+        color: #60a5fa;
+      }
+
+      .language-selector {
+        display: flex;
+        align-items: center;
+      }
+
+      .language-selector select {
+        background: #374151;
+        color: #f9fafb;
+        font-weight: 600;
+        font-size: 22px;
+        border: 1px solid #4b5563;
+        cursor: pointer;
+        padding: 6px 12px;
+        border-radius: 6px;
+      }
+
+      .language-selector select:hover,
+      .language-selector select:focus {
+        color: #60a5fa;
+        outline: none;
+      }
+
+      .ul-list-lang {
+        list-style-type: disc; /* solid round bullet (•) */
+        list-style-position: outside; /* bullet outside the text */
+        padding-left: 40px; /* space for bullets */
+        margin-left: 15px;
+        font-size: 16px;
+      }
+
+      .lang {
+        letter-spacing: 1.5px; /* adjust the value as needed */
+        margin-bottom: 5px; /* optional: space between list items */
+        margin-left: 10px;
+      }
+
+      /* ===== PRINT FRIENDLY ===== */
+      @media print {
+        body {
+          background: white;
+          margin: 0;
+        }
+
+        header {
+          display: none;
+        }
+
+        .page {
+          width: 210mm;
+          height: 297mm;
+          margin: 0;
+          box-shadow: none;
+          border-radius: 0;
+          display: flex;
+          flex-direction: row;
+          page-break-inside: avoid;
+        }
+
+        .left-column {
+          width: 40%;
+          padding: 20px;
+        }
+
+        .right-column {
+          width: 60%;
+          padding: 20px;
+        }
+
+        .profile-photo {
+          width: 150px;
+        }
+
+        .page::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/index-cz.html">ŽIVOTOPIS</a>
+      <a href="/certificates-cz.html">CERTIFIKÁTY</a>
+      <a href="/projects-cz.html">PROJEKTY</a>
+
+      <div class="language-selector">
         <select id="lang-select">
-            <option value="index.html">EN</option>
-            <option value="index-cz.html">CZ</option>
-            <option value="index-sk.html">SK</option>
-            <option value="index-de.html">DE</option>
+          <option value="index.html">EN</option>
+          <option value="index-cz.html">CZ</option>
+          <option value="index-sk.html">SK</option>
+          <option value="index-de.html">DE</option>
         </select>
-    </div>
-</header>
+      </div>
+    </header>
 
-<script>
-    const langSelect = document.getElementById('lang-select');
+    <script>
+      const langSelect = document.getElementById("lang-select");
 
-    // Determine current page from URL
-    const path = window.location.pathname.toLowerCase();
+      // Determine current page from URL
+      const path = window.location.pathname.toLowerCase();
 
-    if (path.includes('-sk.html')) {
-        langSelect.value = 'index-sk.html';
-    } else if (path.includes('-cz.html')) {
-        langSelect.value = 'index-cz.html';
-    } else if (path.includes('-de.html')) {
-        langSelect.value = 'index-de.html';
-    } else {
-        langSelect.value = 'index.html'; // default EN
-    }
+      if (path.includes("-sk.html")) {
+        langSelect.value = "index-sk.html";
+      } else if (path.includes("-cz.html")) {
+        langSelect.value = "index-cz.html";
+      } else if (path.includes("-de.html")) {
+        langSelect.value = "index-de.html";
+      } else {
+        langSelect.value = "index.html"; // default EN
+      }
 
-    // Change page on selection
-    langSelect.addEventListener('change', function() {
+      // Change page on selection
+      langSelect.addEventListener("change", function () {
         const selectedPage = this.value;
         window.location.href = selectedPage;
-    });
-</script>
+      });
+    </script>
 
-
-<div class="page">
-
-    <!-- LEFT COLUMN -->
-    <div class="left-column">
-    <div style="display: flex; justify-content: center;">
-        <img src="JozefCvik.jpg" alt="Profile Photo" class="profile-photo">
-	    <div class="name">Ing. Jozef Cvik</div>
-    </div>
-
-        <div class="section">
-            <div class="section-title">Kontakt</div>
-    
-                <div style="display: flex; justify-content: flex-end;">
-                    <table style="font-size: 16px; border-collapse: collapse;">
-                        <tr>
-                            <td style="padding: 6px 10px;">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </td>
-                            <td style="padding: 6px 10px;">
-                                93049 Regensburg, Německo
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 6px 10px;">
-                                <i class="fas fa-phone"></i>
-                            </td>
-                            <td style="padding: 6px 10px;">
-                                +421 948 248233
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 6px 10px;">
-                                <i class="fas fa-envelope"></i>
-                            </td>
-                            <td style="padding: 6px 10px;">
-                                jozefcvik@gmail.com
-                            </td>
-                        </tr>
-                    </table>
-            </div>
+    <div class="page">
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
+        <!-- Cleaned Profile Header Element -->
+        <div class="profile-header">
+          <img src="JozefCvik.jpg" alt="Profile Photo" class="profile-photo" />
+          <div class="name">
+            <i><b>Ing. Jozef Cvik</b></i>
+          </div>
         </div>
 
         <div class="section">
-            <div class="section-title">Dovednosti</div>
-            <ul class="ul-list";>
-                <li>Středně pokročilé znalosti v oblasti:</li> 
-                <ul class="ul-sublist">
-                <li>Linux (Red Hat, Ubuntu)</li>
+          <div class="section-title">Kontakt</div>
+          <div style="display: flex; justify-content: flex-start">
+            <table style="font-size: 16px; border-collapse: collapse">
+              <tr>
+                <td style="padding: 6px 10px">
+                  <i class="fas fa-map-marker-alt"></i>
+                </td>
+                <td style="padding: 6px 10px">93049 Regensburg, Německo</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 10px">
+                  <i class="fas fa-phone"></i>
+                </td>
+                <td style="padding: 6px 10px">+421 948244283</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 10px">
+                  <i class="fas fa-envelope"></i>
+                </td>
+                <td style="padding: 6px 10px">jozefcvik@gmail.com</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Znalosti</div>
+          <ul class="ul-list">
+            <li>
+              <u><i>Praktické znalosti a zkušenosti:</i></u>
+              <ul class="ul-sublist">
+                <li>
+                  Linux
+                  <ul class="sub-level-2">
+                    <li>Ubuntu, Red Hat, Ansible</li>
+                  </ul>
+                </li>
                 <li>Windows Server</li>
+                <li>Docker, Kubernetes, Podman</li>
+                <li>
+                  Monitorování
+                  <ul class="sub-level-2">
+                    <li>Prometheus, Grafana, Alertmanager</li>
+                  </ul>
+                </li>
+                <li>
+                  Logování
+                  <ul class="sub-level-2">
+                    <li>FluentBit, ElasticSearch, Kibana</li>
+                  </ul>
+                </li>
                 <li>Bash, PowerShell</li>
                 <li>Virtualizace (VMware)</li>
-                <li>Databází a SQL (MS SQL, PostgreSQL, Mongo)</li>
-                <li>Počítačových sítí (TCP/IP, DNS, HTTP/S, firewally)</li>
-                <li>IT hardwaru</li>
-                </ul>
-                <li style="margin-top: 10px;">Základní znalosti v oblasti:</li>
-                <ul class="ul-sublist">
-                <li>Docker, Kubernetes, Podman</li>
-                <li>Jenkins, GitHub</li>
-                <li>AWS, Azure</li>
-                <li>Git, GitLab</li>
-                <li>Grafana, Prometheus</li>
-                <li>Terraform</li>
-                <li>Programování (Python, HTML, CSS, JavaScript, PHP, React, Java)</li>
-                </ul>
-                <li style="margin-top: 10px;">Schopnost řešit problémy</li>
-            </ul>
+                <li>
+                  Databáze a SQL
+                  <ul class="sub-level-2">
+                    <li>MS SQL, PostgreSQL, MongoDB</li>
+                  </ul>
+                </li>
+                <li>
+                  Počítačové sítě
+                  <ul class="sub-level-2">
+                    <li>TCP/IP, DNS, HTTP/S, firewally</li>
+                  </ul>
+                </li>
+                <li>IT hardware</li>
+              </ul>
+            </li>
+            <li style="margin-top: 10px">
+              <u><i>Základní znalosti:</i></u>
+              <ul class="ul-sublist">
+                <li>Jenkins</li>
+                <li>Keycloak, HashiCorp Vault</li>
+                <li>AWS, Azure, Terraform</li>
+                <li>Git, GitLab, GitHub</li>
+                <li>
+                  programování
+                  <ul class="sub-level-2">
+                    <li>Python, JavaScript</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
         </div>
 
         <div class="section">
-            <div class="section-title">Jazyky</div>
-            <ul class="ul-list-lang">
-                <li class="lang">Angličtina – B2</li> 
-                <li class="lang">Němčina – B2</li>
-                <li class="lang">Čeština – C1</li>
-                <li class="lang">Slovenština – rodilý jazyk</li>
-            </ul>
+          <div class="section-title">Jazyky</div>
+          <ul class="ul-list-lang">
+            <li class="lang">Angličtina – B2</li>
+            <li class="lang">Němčina – B2</li>
+            <li class="lang">Čeština – C1</li>
+            <li class="lang">Slovenština – rodilý jazyk</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div class="section">
+          <div class="section-title">Profil</div>
+          <p class="profil-p">
+            Zkušený IT administrátor se specializací na správu systémov Linux
+            (Ubuntu, Red Hat, Ansible) a Windows Server, správu sítí a datových
+            úložišť. Disponuji praktickými zkušenostmi s implementací
+            monitorovacích (Prometheus, Grafana) a logovacích nástrojů (ELK
+            stack / FluentBit) s pevným základem ve skriptování (Bash,
+            PowerShell, Python).
+          </p>
+          <p class="profil-p">
+            V posledních dvou letech jsem formou samovzdělávání úspěšně získal
+            prestižní certifikace
+            <b>Certified Kubernetes Administrator (CKA)</b>, <b>RHCSA</b> a
+            <b>GitHub Actions (GH-200)</b>. Aktuálně se zaměřuji na DevOps
+            inženýrství, orchestraci kontejnerů (Docker, Kubernetes) a
+            Infrastructure as Code (Terraform), přičemž své znalosti aktivně
+            rozšiřuji o cloudové platformy Azure a AWS.
+          </p>
+          <p class="profil-p">
+            Jsem zodpovědný, týmově orientovaný a motivovaný k neustálému
+            profesnímu růstu. Rád se zapojuji do řešení technicky náročných
+            výzev a aktivně přispívám k podpoře inovací.
+          </p>
         </div>
 
+        <div class="section">
+          <div class="section-title">Pracovní zkušenosti</div>
+
+          <div class="job">
+            <div class="job-title">IT Administrátor + IT podpora 1. úrovně</div>
+            <div class="job-company">
+              AVL Software and Functions GmbH, Regensburg, Německo
+            </div>
+            <div class="job-date">02/2018 – současnost</div>
+            <div class="job-desc">
+              Instalace a správa virtuálních a fyzických Linux a Windows
+              serverů. Monitorování a logování počítačové sítě, nastavení a
+              následné řešení alertů. Správa, zálohování a obnova datových
+              úložišť a databázových systémů. Instalace a správa koncových
+              stanic. Poskytování IT podpory a práce s ticketovacím systémem.
+            </div>
+          </div>
+
+          <div class="job">
+            <div class="job-title">Acer Notebook PC Technik</div>
+            <div class="job-company">Expertum GmbH, Hamburg, Německo</div>
+            <div class="job-date">01/2015 – 05/2017</div>
+            <div class="job-desc">
+              Diagnostika podle popisu závady, výměna nefunkčních komponentů,
+              instalace softwaru a operačních systémů, evidence průběhu opravy.
+            </div>
+          </div>
+
+          <div class="job" style="margin-bottom: 30px">
+            <div class="job-title">IT Administrátor</div>
+            <div class="job-company">
+              Ministerstvo kultury Slovenské republiky, Bratislava, Slovensko
+            </div>
+            <div class="job-date">06/2012 – 07/2014</div>
+            <div class="job-desc">
+              Dohled a údržba počítačové sítě, serverů a tiskáren. Správa
+              firewallu, záloh, příprava koncových stanic včetně instalace a
+              údržby hardwaru a softwaru.
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Vzdělání</div>
+          <div class="job">
+            <div class="job-title">Inženýr – Management informatiky</div>
+            <div class="job-company">
+              Žilinská univerzita, Fakulta řízení a informatiky
+            </div>
+            <div class="job-company">Žilina, Slovensko</div>
+            <div class="job-date">2006 – 2008 (dvouleté prezenční studium)</div>
+            <div class="job-title" style="margin-top: 15px">
+              Bakalář – Informatika
+            </div>
+            <div class="job-company">
+              Žilinská univerzita, Fakulta řízení a informatiky
+            </div>
+            <div class="job-company">Prievidza, Slovensko</div>
+            <div class="job-date">2002 – 2005 (tříleté prezenční studium)</div>
+            <div class="job-title" style="margin-top: 15px">
+              Maturita – Výkonová elektronika
+            </div>
+            <div class="job-company">
+              Střední průmyslová škola elektrotechnická
+            </div>
+            <div class="job-company">Nové Zámky, Slovensko</div>
+            <div class="job-date">1998 – 2002 (čtyřleté prezenční studium)</div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <!-- RIGHT COLUMN -->
-    <div class="right-column">
-
-        <div class="section">
-            <div class="section-title">Profil</div>
-            <p class="profil-p">
-            Zkušený IT administrátor se specializací na správu systémů Linux (Ubuntu, Red Hat) a Windows Server, IT sítí a úložných řešení, s komplexním základem v oblasti programování (SQL, JavaScript, Python, Java, HTML a CSS). V posledním roce jsem formou samostudia úspěšně získal certifikace </b>Certified Kubernetes Administrator</b>, <b>GitHub Actions (GH-200)</b> a <b>RHCSA (Red Hat Certified System Administrator)</b>.
-            </p>
-
-            <p class="profil-p">
-            Na pevných základech v IT dále rozvíjím svou odbornou praxi v oblasti Kubernetes a DevOps, zejména při práci s nástroji pro CI/CD (Jenkins, GitLab, GitHub), nástroji pro správu konfigurace a infrastruktury (Ansible, Terraform), kontejnery a jejich orchestrací (Docker, Kubernetes), stejně jako s monitorovacími a logovacími nástroji, jako jsou Prometheus a Grafana. V následujících měsících plánuji získat certifikaci <b>AWS Certified Solutions Architect</b>. Vzdělávám se především prostřednictvím platforem Udemy a YouTube.
-            </p>
-
-            <p class="profil-p">
-            Jsem zodpovědný, týmově orientovaný a motivovaný k neustálému profesnímu růstu. Rád se zapojuji do řešení technicky náročných výzev a aktivně přispívám k podpoře inovací.
-            </p>
-        </div>
-
-        <div class="section">
-            <div class="section-title">Pracovní zkušenosti</div>
-
-            <div class="job">
-                <div class="job-title">IT Administrátor + IT podpora 1. úrovně</div>
-                <div class="job-company">AVL Software and Functions GmbH, Regensburg, Německo</div>
-                <div class="job-date">02/2018 – současnost</div>
-                <div class="job-desc">
-                Instalace a správa virtuálních i fyzických Linux a Windows serverů (Jenkins, Ansible, Docker). Správa, zálohování a obnova datových úložišť (DELL PowerScale, NetApp) a databázových systémů (MS SQL, PostgreSQL). Dohled a údržba počítačové sítě a tiskáren. Instalace a správa koncových stanic. Poskytování IT podpory a práce s ticketovacím systémem.
-                </div>
-            </div>
-
-            <div class="job">
-                <div class="job-title">Acer Notebook PC Technik</div>
-                <div class="job-company">Expertum GmbH, Hamburg, Německo</div>
-                <div class="job-date">01/2015 – 05/2017</div>
-                <div class="job-desc">
-                Diagnostika podle popisu závady, výměna nefunkčních komponent, instalace softwaru a operačních systémů, evidence průběhu oprav.
-                </div>
-            </div>
-
-            <div class="job" style="margin-bottom: 30px;">
-                <div class="job-title">IT Administrátor</div>
-                <div class="job-company">Ministerstvo kultury Slovenské republiky, Bratislava, Slovensko</div>
-                <div class="job-date">06/2012 – 07/2014</div>
-                <div class="job-desc">
-                Dohled a údržba počítačové sítě, serverů a tiskáren. Správa firewallu a záloh, příprava koncových stanic včetně instalace a údržby hardwaru a softwaru.
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-title">Vzdělání</div>
-                <div class="job">
-                <div class="job-title">Inženýr – Management informatiky</div>
-                <div class="job-company">Žilinská univerzita, Fakulta řízení a informatiky</div>
-                <div class="job-company">Žilina, Slovensko</div>
-                <div class="job-date">2006 – 2008 (dvouleté prezenční studium)</div>
-                <div class="job-title" style="margin-top: 15px;">Bakalář – Informatika</div>
-                <div class="job-company">Žilinská univerzita, Fakulta řízení a informatiky</div>
-                <div class="job-company">Prievidza, Slovensko</div>
-                <div class="job-date">2002 – 2005 (tříleté prezenční studium)</div>
-                <div class="job-title" style="margin-top: 15px;">Maturita – Výkonová elektronika</div>
-                <div class="job-company">Střední průmyslová škola elektrotechnická</div>
-                <div class="job-company">Nové Zámky, Slovensko</div>
-                <div class="job-date">1998 – 2002 (čtyřleté prezenční studium)</div>
-                </div>
-        </div>
-
-    </div>
-
-</div>
-
-</body>
+  </body>
 </html>
